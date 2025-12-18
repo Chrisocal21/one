@@ -50,7 +50,7 @@ const App = () => {
         
         {/* ONE Logo Header */}
         <div style={styles.logoSection}>
-          <h1 style={styles.logo}>ONE</h1>
+          <h1 style={{...styles.logo, fontFamily: "'Alex Brush', cursive"}}>one</h1>
           <p style={styles.tagline}>calm sound object</p>
         </div>
 
@@ -66,7 +66,7 @@ const App = () => {
               className="small-button"
               title="Settings"
             >
-              ⚙
+              <img src="/icons/settings.svg" alt="Settings" style={styles.icon} />
             </button>
 
             {/* Play/Pause control */}
@@ -75,7 +75,11 @@ const App = () => {
               style={styles.playButton}
               className="play-button"
             >
-              {isPlaying ? '◼' : '▶'}
+              <img 
+                src={isPlaying ? '/icons/pause.svg' : '/icons/play.svg'} 
+                alt={isPlaying ? 'Pause' : 'Play'} 
+                style={styles.playIcon} 
+              />
             </button>
 
             {/* Sound options button */}
@@ -84,7 +88,7 @@ const App = () => {
               className="small-button"
               title="Sound options"
             >
-              🎵
+              <img src="/icons/sound.svg" alt="Sound options" style={styles.icon} />
             </button>
           </div>
         </div>
@@ -141,7 +145,7 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+    fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
     padding: '40px 20px',
     transition: 'background-color 0.8s ease',
   },
@@ -157,23 +161,29 @@ const styles = {
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
-    gap: '10px',
+    gap: '-10px',
     marginBottom: '20px',
   },
+  fontCompare: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '20px',
+    alignItems: 'center',
+  },
   logo: {
-    fontFamily: "'Inter', sans-serif",
-    fontSize: '64px',
-    fontWeight: '700',
+    fontSize: '140px',
+    fontWeight: '600',
     margin: '0',
     color: '#ffffff',
-    letterSpacing: '16px',
+    letterSpacing: '2px',
   },
   tagline: {
     fontSize: '13px',
-    fontWeight: '300',
+    fontWeight: '400',
     margin: '0',
     color: '#909090',
-    letterSpacing: '2px',
+    letterSpacing: '5px',
+    textTransform: 'uppercase',
   },
   soundDisplay: {
     textAlign: 'center',
@@ -183,11 +193,11 @@ const styles = {
     gap: '30px',
   },
   soundName: {
-    fontSize: '36px',
-    fontWeight: '300',
+    fontSize: '24px',
+    fontWeight: '400',
     margin: '0',
     color: '#ffffff',
-    letterSpacing: '2px',
+    letterSpacing: '1px',
   },
   controlsGroup: {
     display: 'flex',
@@ -207,7 +217,7 @@ const styles = {
     alignItems: 'center',
     justifyContent: 'center',
     transition: 'all 0.3s ease',
-    paddingLeft: '4px',
+    padding: '0',
   },
   smallButton: {
     width: '50px',
@@ -241,7 +251,17 @@ const styles = {
     cursor: 'pointer',
     transition: 'all 0.3s ease',
     letterSpacing: '0.5px',
-    fontWeight: '300',
+    fontWeight: '400',
+  },
+  icon: {
+    width: '28px',
+    height: '28px',
+    opacity: 0.9,
+  },
+  playIcon: {
+    width: '40px',
+    height: '40px',
+    opacity: 0.9,
   },
 };
 

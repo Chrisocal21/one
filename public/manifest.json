@@ -1,0 +1,20 @@
+{
+  "name": "ONE - Calm Sound Object",
+  "short_name": "ONE",
+  "description": "A calm sound object for focus and relaxation",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1a1a",
+  "theme_color": "#1a1a1a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/one-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["lifestyle", "health", "productivity"],
+  "screenshots": []
+}

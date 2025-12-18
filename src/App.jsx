@@ -3,9 +3,9 @@ import React, { useState, useEffect, useRef } from 'react';
 const SOUNDS = [
   { id: 'white', name: 'White Noise', color: '#ffffff' },
   { id: 'brown', name: 'Brown Noise', color: '#8b6f47' },
-  { id: 'rain', name: 'Rain', color: '#6b8ba3' },
-  { id: 'ocean', name: 'Ocean', color: '#4a7c99' },
-  { id: 'wind', name: 'Wind', color: '#a8c4d9' },
+  { id: 'rain', name: 'Rain*', color: '#6b8ba3' },
+  { id: 'ocean', name: 'Ocean*', color: '#4a7c99' },
+  { id: 'wind', name: 'Wind*', color: '#a8c4d9' },
   { id: 'silence', name: 'Silence', color: '#2a2a2a' },
 ];
 
@@ -48,18 +48,45 @@ const App = () => {
         transition: 'opacity 1.5s ease-in'
       }}>
         
+        {/* ONE Logo Header */}
+        <div style={styles.logoSection}>
+          <h1 style={styles.logo}>ONE</h1>
+          <p style={styles.tagline}>calm sound object</p>
+        </div>
+
         {/* Current sound display */}
         <div style={styles.soundDisplay}>
-          <h1 style={styles.soundName}>{currentSound.name}</h1>
+          <h2 style={styles.soundName}>{currentSound.name}</h2>
           
-          {/* Play/Pause control */}
-          <button 
-            onClick={togglePlay}
-            style={styles.playButton}
-            className="play-button"
-          >
-            {isPlaying ? '◼' : '▶'}
-          </button>
+          {/* Controls group */}
+          <div style={styles.controlsGroup}>
+            {/* Settings button */}
+            <button 
+              style={styles.smallButton}
+              className="small-button"
+              title="Settings"
+            >
+              ⚙
+            </button>
+
+            {/* Play/Pause control */}
+            <button 
+              onClick={togglePlay}
+              style={styles.playButton}
+              className="play-button"
+            >
+              {isPlaying ? '◼' : '▶'}
+            </button>
+
+            {/* Sound options button */}
+            <button 
+              style={styles.smallButton}
+              className="small-button"
+              title="Sound options"
+            >
+              🎵
+            </button>
+          </div>
         </div>
 
         {/* Sound selector */}
@@ -79,7 +106,7 @@ const App = () => {
           ))}
         </div>
 
-        {/* Audio element (placeholder - will need actual sound files) */}
+        {/* Audio element */}
         <audio
           ref={audioRef}
           loop
@@ -87,11 +114,6 @@ const App = () => {
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
         />
-
-        {/* Footer */}
-        <p style={styles.footer}>
-          This is an object, not an app.
-        </p>
       </div>
 
       <style>{`
@@ -101,6 +123,11 @@ const App = () => {
         }
         .sound-option:hover {
           opacity: 0.6 !important;
+        }
+        .small-button:hover {
+          opacity: 0.7 !important;
+          transform: scale(1.05);
+          border-color: rgba(255, 255, 255, 0.5) !important;
         }
       `}</style>
     </div>
@@ -114,7 +141,7 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+    fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
     padding: '40px 20px',
     transition: 'background-color 0.8s ease',
   },
@@ -126,6 +153,28 @@ const styles = {
     alignItems: 'center',
     gap: '80px',
   },
+  logoSection: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: '10px',
+    marginBottom: '20px',
+  },
+  logo: {
+    fontFamily: "'Inter', sans-serif",
+    fontSize: '64px',
+    fontWeight: '700',
+    margin: '0',
+    color: '#ffffff',
+    letterSpacing: '16px',
+  },
+  tagline: {
+    fontSize: '13px',
+    fontWeight: '300',
+    margin: '0',
+    color: '#909090',
+    letterSpacing: '2px',
+  },
   soundDisplay: {
     textAlign: 'center',
     display: 'flex',
@@ -134,11 +183,16 @@ const styles = {
     gap: '30px',
   },
   soundName: {
-    fontSize: '64px',
-    fontWeight: '200',
+    fontSize: '36px',
+    fontWeight: '300',
     margin: '0',
     color: '#ffffff',
-    letterSpacing: '4px',
+    letterSpacing: '2px',
+  },
+  controlsGroup: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '20px',
   },
   playButton: {
     width: '80px',
@@ -154,6 +208,21 @@ const styles = {
     justifyContent: 'center',
     transition: 'all 0.3s ease',
     paddingLeft: '4px',
+  },
+  smallButton: {
+    width: '50px',
+    height: '50px',
+    borderRadius: '50%',
+    backgroundColor: 'transparent',
+    border: '2px solid rgba(255, 255, 255, 0.2)',
+    color: '#ffffff',
+    fontSize: '20px',
+    cursor: 'pointer',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    transition: 'all 0.3s ease',
+    padding: '0',
   },
   soundSelector: {
     display: 'flex',
@@ -174,14 +243,6 @@ const styles = {
     letterSpacing: '0.5px',
     fontWeight: '300',
   },
-  footer: {
-    fontSize: '12px',
-    fontWeight: '300',
-    margin: '40px 0 0 0',
-    color: '#505050',
-    fontStyle: 'italic',
-  },
 };
 
 export default App;
-  

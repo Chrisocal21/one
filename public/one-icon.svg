@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background -->
+  <rect width="512" height="512" fill="#1a1a1a" rx="90"/>
+  
+  <!-- Volume bars - centered and scaled -->
+  <rect x="140" y="310" width="45" height="90" fill="white" rx="8"/>
+  <rect x="205" y="260" width="45" height="140" fill="white" rx="8"/>
+  <rect x="270" y="210" width="45" height="190" fill="white" rx="8"/>
+  <rect x="335" y="160" width="45" height="240" fill="white" rx="8"/>
+</svg>

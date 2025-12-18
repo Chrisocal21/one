@@ -13,11 +13,21 @@ const App = () => {
   const [currentSound, setCurrentSound] = useState(SOUNDS[0]);
   const [isPlaying, setIsPlaying] = useState(false);
   const [fadeIn, setFadeIn] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
+  const [showVolumeControl, setShowVolumeControl] = useState(false);
+  const [volume, setVolume] = useState(0.7);
+  const [deviceMode, setDeviceMode] = useState('default'); // default, headphones, speakers, silent
   const audioRef = useRef(null);
 
   useEffect(() => {
     setFadeIn(true);
   }, []);
+
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = volume;
+    }
+  }, [volume]);
 
   const togglePlay = () => {
     if (audioRef.current) {
@@ -56,12 +66,11 @@ const App = () => {
 
         {/* Current sound display */}
         <div style={styles.soundDisplay}>
-          <h2 style={styles.soundName}>{currentSound.name}</h2>
-          
           {/* Controls group */}
           <div style={styles.controlsGroup}>
             {/* Settings button */}
             <button 
+              onClick={() => setShowSettings(!showSettings)}
               style={styles.smallButton}
               className="small-button"
               title="Settings"
@@ -82,15 +91,19 @@ const App = () => {
               />
             </button>
 
-            {/* Sound options button */}
+            {/* Volume button */}
             <button 
+              onClick={() => setShowVolumeControl(!showVolumeControl)}
               style={styles.smallButton}
               className="small-button"
-              title="Sound options"
+              title="Volume"
             >
-              <img src="/icons/sound.svg" alt="Sound options" style={styles.icon} />
+              <img src="/icons/sound.svg" alt="Volume" style={styles.icon} />
             </button>
           </div>
+
+          {/* Sound name below controls */}
+          <h2 style={styles.soundName}>{currentSound.name}</h2>
         </div>
 
         {/* Sound selector */}
@@ -110,6 +123,122 @@ const App = () => {
           ))}
         </div>
 
+        {/* Volume Control Panel */}
+        {showVolumeControl && (
+          <div style={styles.settingsOverlay} onClick={() => setShowVolumeControl(false)}>
+            <div style={styles.volumePanel} onClick={(e) => e.stopPropagation()}>
+              <h3 style={styles.settingsTitle}>Volume</h3>
+              
+              <div style={styles.settingGroup}>
+                <label style={styles.volumeLabelLarge}>
+                  {Math.round(volume * 100)}%
+                </label>
+                <p style={styles.settingDescription}>
+                  Adjust to what feels comfortable
+                </p>
+                <input
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="0.01"
+                  value={volume}
+                  onChange={(e) => setVolume(parseFloat(e.target.value))}
+                  style={styles.volumeSlider}
+                />
+                <div style={styles.volumePresets}>
+                  <button onClick={() => setVolume(0.3)} style={styles.presetButton}>Quiet</button>
+                  <button onClick={() => setVolume(0.5)} style={styles.presetButton}>Medium</button>
+                  <button onClick={() => setVolume(0.7)} style={styles.presetButton}>Comfortable</button>
+                  <button onClick={() => setVolume(1.0)} style={styles.presetButton}>Full</button>
+                </div>
+              </div>
+
+              <button 
+                onClick={() => setShowVolumeControl(false)}
+                style={styles.closeButton}
+                className="close-button"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Settings Panel */}
+        {showSettings && (
+          <div style={styles.settingsOverlay} onClick={() => setShowSettings(false)}>
+            <div style={styles.settingsPanel} onClick={(e) => e.stopPropagation()}>
+              <h3 style={styles.settingsTitle}>Sound Settings</h3>
+              
+              {/* Device Mode */}
+              <div style={styles.settingGroup}>
+                <label style={styles.settingLabel}>Listening Mode</label>
+                <p style={styles.settingDescription}>
+                  Optimize sound for your environment
+                </p>
+                <div style={styles.deviceModeButtons}>
+                  {[
+                    { id: 'default', label: 'Balanced', desc: 'Works everywhere' },
+                    { id: 'headphones', label: 'Headphones', desc: 'Intimate & detailed' },
+                    { id: 'speakers', label: 'Speakers', desc: 'Room filling' },
+                    { id: 'silent', label: 'No Audio', desc: 'Visual only' }
+                  ].map(mode => (
+                    <button
+                      key={mode.id}
+                      onClick={() => setDeviceMode(mode.id)}
+                      style={{
+                        ...styles.deviceModeButton,
+                        opacity: deviceMode === mode.id ? 1 : 0.4,
+                        borderColor: deviceMode === mode.id ? 'rgba(255, 255, 255, 0.5)' : 'rgba(255, 255, 255, 0.2)',
+                      }}
+                      className="device-mode-button"
+                    >
+                      <span style={styles.deviceModeLabel}>{mode.label}</span>
+                      <span style={styles.deviceModeDesc}>{mode.desc}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Volume Control */}
+              {deviceMode !== 'silent' && (
+                <div style={styles.settingGroup}>
+                  <label style={styles.settingLabel}>
+                    Volume {Math.round(volume * 100)}%
+                  </label>
+                  <p style={styles.settingDescription}>
+                    Find what feels comfortable for you
+                  </p>
+                  <input
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    value={volume}
+                    onChange={(e) => setVolume(parseFloat(e.target.value))}
+                    style={styles.volumeSlider}
+                  />
+                  <div style={styles.volumePresets}>
+                    <button onClick={() => setVolume(0.3)} style={styles.presetButton}>Quiet</button>
+                    <button onClick={() => setVolume(0.5)} style={styles.presetButton}>Medium</button>
+                    <button onClick={() => setVolume(0.7)} style={styles.presetButton}>Comfortable</button>
+                    <button onClick={() => setVolume(1.0)} style={styles.presetButton}>Full</button>
+                  </div>
+                </div>
+              )}
+
+              {/* Close button */}
+              <button 
+                onClick={() => setShowSettings(false)}
+                style={styles.closeButton}
+                className="close-button"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* Audio element */}
         <audio
           ref={audioRef}
@@ -118,6 +247,14 @@ const App = () => {
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
         />
+
+        {/* Footer */}
+        <footer style={styles.footer}>
+          <a href="https://www.chrisocdigital.com" target="_blank" rel="noopener noreferrer" style={styles.footerLink}>
+            chrisocdigital.com
+          </a>
+          <span style={styles.footerText}> · © 2025</span>
+        </footer>
       </div>
 
       <style>{`
@@ -132,6 +269,49 @@ const App = () => {
           opacity: 0.7 !important;
           transform: scale(1.05);
           border-color: rgba(255, 255, 255, 0.5) !important;
+        }
+        .device-mode-button:hover {
+          opacity: 0.7 !important;
+        }
+        .close-button:hover {
+          background-color: rgba(255, 255, 255, 0.1) !important;
+        }
+        footer a:hover {
+          color: #b0b0b0 !important;
+        }
+        input[type="range"] {
+          -webkit-appearance: none;
+          appearance: none;
+          background: transparent;
+          cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-track {
+          background: rgba(255, 255, 255, 0.2);
+          height: 6px;
+          border-radius: 3px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+          -webkit-appearance: none;
+          appearance: none;
+          margin-top: -6px;
+          background-color: #ffffff;
+          height: 18px;
+          width: 18px;
+          border-radius: 50%;
+          cursor: pointer;
+        }
+        input[type="range"]::-moz-range-track {
+          background: rgba(255, 255, 255, 0.2);
+          height: 6px;
+          border-radius: 3px;
+        }
+        input[type="range"]::-moz-range-thumb {
+          background-color: #ffffff;
+          height: 18px;
+          width: 18px;
+          border-radius: 50%;
+          border: none;
+          cursor: pointer;
         }
       `}</style>
     </div>
@@ -155,7 +335,7 @@ const styles = {
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
-    gap: '80px',
+    gap: '50px',
   },
   logoSection: {
     display: 'flex',
@@ -171,11 +351,13 @@ const styles = {
     alignItems: 'center',
   },
   logo: {
-    fontSize: '140px',
+    fontSize: '180px',
     fontWeight: '600',
     margin: '0',
     color: '#ffffff',
     letterSpacing: '2px',
+    WebkitTextStroke: '1px rgba(255, 255, 255, 0.3)',
+    textStroke: '1px rgba(255, 255, 255, 0.3)',
   },
   tagline: {
     fontSize: '13px',
@@ -190,10 +372,10 @@ const styles = {
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
-    gap: '30px',
+    gap: '50px',
   },
   soundName: {
-    fontSize: '24px',
+    fontSize: '32px',
     fontWeight: '400',
     margin: '0',
     color: '#ffffff',
@@ -262,6 +444,148 @@ const styles = {
     width: '40px',
     height: '40px',
     opacity: 0.9,
+  },
+  settingsOverlay: {
+    position: 'fixed',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(0, 0, 0, 0.7)',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 1000,
+    backdropFilter: 'blur(4px)',
+  },
+  settingsPanel: {
+    backgroundColor: '#2a2a2a',
+    borderRadius: '20px',
+    padding: '40px',
+    maxWidth: '500px',
+    width: '90%',
+    maxHeight: '80vh',
+    overflowY: 'auto',
+    border: '1px solid rgba(255, 255, 255, 0.1)',
+  },
+  settingsTitle: {
+    margin: '0 0 30px 0',
+    fontSize: '24px',
+    fontWeight: '400',
+    color: '#ffffff',
+    letterSpacing: '1px',
+  },
+  settingGroup: {
+    marginBottom: '35px',
+  },
+  settingLabel: {
+    display: 'block',
+    fontSize: '14px',
+    fontWeight: '500',
+    color: '#ffffff',
+    marginBottom: '8px',
+    letterSpacing: '0.5px',
+  },
+  settingDescription: {
+    fontSize: '12px',
+    color: '#909090',
+    margin: '0 0 15px 0',
+    lineHeight: '1.5',
+  },
+  deviceModeButtons: {
+    display: 'grid',
+    gridTemplateColumns: '1fr 1fr',
+    gap: '12px',
+  },
+  deviceModeButton: {
+    padding: '15px',
+    backgroundColor: 'transparent',
+    border: '1px solid rgba(255, 255, 255, 0.2)',
+    borderRadius: '12px',
+    color: '#ffffff',
+    cursor: 'pointer',
+    transition: 'all 0.3s ease',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    gap: '4px',
+  },
+  deviceModeLabel: {
+    fontSize: '14px',
+    fontWeight: '500',
+    letterSpacing: '0.5px',
+  },
+  deviceModeDesc: {
+    fontSize: '11px',
+    color: '#909090',
+  },
+  volumeSlider: {
+    width: '100%',
+    height: '6px',
+    marginBottom: '15px',
+  },
+  volumePresets: {
+    display: 'flex',
+    gap: '8px',
+    justifyContent: 'space-between',
+  },
+  presetButton: {
+    flex: 1,
+    padding: '8px 12px',
+    fontSize: '12px',
+    backgroundColor: 'transparent',
+    border: '1px solid rgba(255, 255, 255, 0.2)',
+    borderRadius: '8px',
+    color: '#e0e0e0',
+    cursor: 'pointer',
+    transition: 'all 0.3s ease',
+    fontWeight: '400',
+  },
+  closeButton: {
+    width: '100%',
+    padding: '12px',
+    marginTop: '20px',
+    fontSize: '14px',
+    backgroundColor: 'transparent',
+    border: '1px solid rgba(255, 255, 255, 0.3)',
+    borderRadius: '12px',
+    color: '#ffffff',
+    cursor: 'pointer',
+    transition: 'all 0.3s ease',
+    fontWeight: '500',
+    letterSpacing: '0.5px',
+  },
+  volumePanel: {
+    backgroundColor: '#2a2a2a',
+    borderRadius: '20px',
+    padding: '40px',
+    maxWidth: '400px',
+    width: '90%',
+    border: '1px solid rgba(255, 255, 255, 0.1)',
+  },
+  volumeLabelLarge: {
+    display: 'block',
+    fontSize: '48px',
+    fontWeight: '300',
+    color: '#ffffff',
+    marginBottom: '8px',
+    letterSpacing: '1px',
+    textAlign: 'center',
+  },
+  footer: {
+    marginTop: '60px',
+    fontSize: '12px',
+    color: '#606060',
+    textAlign: 'center',
+    letterSpacing: '0.5px',
+  },
+  footerLink: {
+    color: '#808080',
+    textDecoration: 'none',
+    transition: 'color 0.3s ease',
+  },
+  footerText: {
+    color: '#606060',
   },
 };
 
